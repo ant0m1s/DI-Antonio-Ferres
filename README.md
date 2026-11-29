@@ -1,9 +1,9 @@
 # DI-Antonio-Ferres
 
 - **Alumno:** Antonio M. Ferres Torres
-- **Temática:** Página Web sobre anime
-- **IDE:** NetBeans
-- **Inicio de sesión:** **Sin empezar...**
+- **Temática:** Animeteca, aplicación de escritorio en la que los usuarios guardan su colección de animes
+- **IDE:** NetBeans (proyecto Maven, Java 25)
+- **Inicio de sesión:** usuario 'ADMIN' | contraseña 'ADMIN'**
 
 ## Estado
 

@@ -1,8 +1,9 @@
 # Ficha de mi aplicación · Hito 0
  
 - **Alumno/a:** Antonio Miguel Ferres Torres
-- **Temática:** Anime (AnimeTeca: cada usuario guarda su colección de animes favoritos)
+- **Temática:** Anime (Animeteca: cada usuario guarda su colección de animes favoritos)
 - **Qué gestiona:** Animes
+
 ## Campos
  
 | # | Campo | Tipo de dato | Componente | Ejemplo de valor / opciones |
@@ -33,11 +34,13 @@ Obligatorios (marcados con `*`): Título, Género y Estado.
   - Animes: Añadir anime…, Editar anime…, Eliminar anime
   - Ayuda: Acerca de AnimeTeca
 - **Columnas de la tabla:** Título, Género, Mi nota, Estado
+
 ### Qué hace cada botón
  
-- Inicio de sesión › **Entrar** (o tecla Intro): comprueba el usuario y la contraseña y abre la ventana principal. **Salir**: cierra la aplicación. **Regístrate**: de momento muestra «Disponible próximamente.»
-- Ventana principal › **Añadir anime**: abre el formulario de alta vacío. **Editar** (o doble clic en una fila): abre el formulario con los datos del anime seleccionado. **Eliminar** (separado de los demás): pide confirmación y borra el anime seleccionado. El buscador filtra la tabla por título mientras escribes.
+- Inicio de sesión › **Entrar** (o tecla Intro): comprueba el usuario y la contraseña y abre la ventana principal. **Salir**: cierra la aplicación. **Mostrar Contraseña**: enseña u oculta la contraseña **Regístrate**: de momento no muestra nada.»
+- Ventana principal › **Añadir anime**: abre el formulario de alta vacío. **Editar** (o doble clic en una fila): abre el formulario con los datos del anime seleccionado. **Eliminar** (separado de los demás): pide confirmación y borra el anime seleccionado. El buscador filtra la tabla por título mientras escribes. **Cerrar sesión**: vuelve al inicio de sesión. **Cancelar**: cierra sin guardar
 - Formulario › **Guardar**: comprueba los campos obligatorios, guarda el anime, cierra la ventana y lo añade a la tabla. **Cancelar**: cierra sin guardar.
+
 ### Mensajes
  
 - Si el usuario o la contraseña están mal: «El usuario o la contraseña no son correctos.»
