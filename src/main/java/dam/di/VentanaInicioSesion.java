@@ -4,6 +4,7 @@
  */
 package dam.di;
 
+import javax.swing.JOptionPane;
 /**
  *
  * @author anton
@@ -11,7 +12,7 @@ package dam.di;
 public class VentanaInicioSesion extends javax.swing.JFrame {
     
     private static final String USUARIO = "ADMIN";
-    private static final String CONTRASENIA = "ADMIN";
+    private static final String CONTRASENA = "ADMIN";
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaInicioSesion.class.getName());
 
     /**
@@ -19,6 +20,8 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
      */
     public VentanaInicioSesion() {
         initComponents();
+        setLocationRelativeTo(null);
+        getRootPane().setDefaultButton(btnEntrar);
     }
 
     /**
@@ -50,18 +53,20 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
 
         lblContrasena.setText("Contraseña*");
 
+        txtUsuario.setColumns(12);
         txtUsuario.addActionListener(this::txtUsuarioActionPerformed);
 
         btnSalir.setText("Salir");
         btnSalir.addActionListener(this::btnSalirActionPerformed);
 
         btnEntrar.setText("Entrar");
+        btnEntrar.addActionListener(this::btnEntrarActionPerformed);
 
         lblRegistro.setText("¿No tienes cuenta? Regístrate");
 
         lblObligatorio.setText("* Campo obligatorio");
 
-        txtContrasena.setText("jPasswordField1");
+        txtContrasena.setColumns(12);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -93,7 +98,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(txtContrasena, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 202, Short.MAX_VALUE)
+                            .addComponent(txtContrasena, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 502, Short.MAX_VALUE)
                             .addComponent(txtUsuario))
                         .addGap(166, 166, 166))))
         );
@@ -118,19 +123,23 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
                 .addComponent(lblRegistro)
                 .addGap(24, 24, 24)
                 .addComponent(lblObligatorio)
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addContainerGap(168, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
-        // TODO add your handling code here:
+        System.exit(0);
     }//GEN-LAST:event_btnSalirActionPerformed
 
     private void txtUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUsuarioActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtUsuarioActionPerformed
+
+    private void btnEntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEntrarActionPerformed
+        String usuario = txtUsuario.getText().trim();
+    }//GEN-LAST:event_btnEntrarActionPerformed
 
     /**
      * @param args the command line arguments
