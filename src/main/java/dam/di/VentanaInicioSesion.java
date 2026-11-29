@@ -43,6 +43,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         lblRegistro = new javax.swing.JLabel();
         lblObligatorio = new javax.swing.JLabel();
         txtContrasena = new javax.swing.JPasswordField();
+        chkMostrar = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Animeteca - Iniciar Sesión");
@@ -69,16 +70,19 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
 
         txtContrasena.setColumns(12);
 
+        chkMostrar.setText("Mostrar contraseña");
+        chkMostrar.addActionListener(this::chkMostrarActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(186, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnSalir)
-                .addGap(164, 164, 164)
+                .addGap(157, 157, 157)
                 .addComponent(btnEntrar)
-                .addGap(206, 206, 206))
+                .addGap(214, 214, 214))
             .addGroup(layout.createSequentialGroup()
                 .addGap(32, 32, 32)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -92,6 +96,9 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addComponent(chkMostrar))
                             .addComponent(txtContrasena, javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtUsuario))
                         .addGap(166, 166, 166))))
@@ -103,14 +110,14 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGap(262, 262, 262)
                         .addComponent(lblRegistro)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(281, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(47, 47, 47)
                 .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 31, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 17, Short.MAX_VALUE)
                 .addComponent(lblUsuario)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -118,13 +125,15 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
                 .addComponent(lblContrasena)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtContrasena, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(chkMostrar)
+                .addGap(25, 25, 25)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnEntrar)
-                    .addComponent(btnSalir))
-                .addGap(37, 37, 37)
+                    .addComponent(btnSalir)
+                    .addComponent(btnEntrar))
+                .addGap(32, 32, 32)
                 .addComponent(lblRegistro)
-                .addGap(64, 64, 64)
+                .addGap(50, 50, 50)
                 .addComponent(lblObligatorio, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(27, 27, 27))
         );
@@ -145,18 +154,22 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         String contrasena = new String(txtContrasena.getPassword());
 
         if (usuario.isEmpty() || contrasena.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Escribe tu usuario y la contraseña.",
-                    "Faltan campos por completar", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Escribe el usuario y la contraseña.",
+                    "Faltan datos", JOptionPane.WARNING_MESSAGE);
         } else if (usuario.equals(USUARIO) && contrasena.equals(CONTRASENA)) {
             new VentanaPrincipal().setVisible(true);
             dispose();
         } else {
-            JOptionPane.showMessageDialog(this, "El usuario o contraseña incorrectos.",
+            JOptionPane.showMessageDialog(this, "El usuario o la contraseña no son correctos.",
                     "No se puede entrar", JOptionPane.ERROR_MESSAGE);
             txtContrasena.setText("");
             txtContrasena.requestFocusInWindow();
         }
     }//GEN-LAST:event_btnEntrarActionPerformed
+
+    private void chkMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkMostrarActionPerformed
+        txtContrasena.setEchoChar(chkMostrar.isSelected() ? (char) 0 : '•');
+    }//GEN-LAST:event_chkMostrarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -186,6 +199,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnEntrar;
     private javax.swing.JButton btnSalir;
+    private javax.swing.JCheckBox chkMostrar;
     private javax.swing.JLabel lblContrasena;
     private javax.swing.JLabel lblObligatorio;
     private javax.swing.JLabel lblRegistro;
