@@ -35,108 +35,66 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
     private void initComponents() {
 
         lblTitulo = new javax.swing.JLabel();
+        pnlDatos = new javax.swing.JPanel();
         lblUsuario = new javax.swing.JLabel();
-        lblContrasena = new javax.swing.JLabel();
         txtUsuario = new javax.swing.JTextField();
+        lblContrasena = new javax.swing.JLabel();
+        txtContrasena = new javax.swing.JPasswordField();
+        lblVacio = new javax.swing.JLabel();
+        chkMostrar = new javax.swing.JCheckBox();
+        lblObligatorio = new javax.swing.JLabel();
+        lblRegistro = new javax.swing.JLabel();
+        pnlBotones = new javax.swing.JPanel();
         btnSalir = new javax.swing.JButton();
         btnEntrar = new javax.swing.JButton();
-        lblRegistro = new javax.swing.JLabel();
-        lblObligatorio = new javax.swing.JLabel();
-        txtContrasena = new javax.swing.JPasswordField();
-        chkMostrar = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Animeteca - Iniciar Sesión");
 
         lblTitulo.setFont(new java.awt.Font("Segoe Print", 1, 24)); // NOI18N
+        lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitulo.setText("Animeteca");
+        lblTitulo.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 10, 5, 10));
+        getContentPane().add(lblTitulo, java.awt.BorderLayout.NORTH);
+
+        pnlDatos.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 30, 10, 30));
+        pnlDatos.setLayout(new java.awt.GridLayout(4, 2, 10, 10));
 
         lblUsuario.setText("Email/Usuario*");
-
-        lblContrasena.setText("Contraseña*");
+        pnlDatos.add(lblUsuario);
 
         txtUsuario.setColumns(12);
         txtUsuario.addActionListener(this::txtUsuarioActionPerformed);
+        pnlDatos.add(txtUsuario);
 
-        btnSalir.setText("Salir");
-        btnSalir.addActionListener(this::btnSalirActionPerformed);
-
-        btnEntrar.setText("Entrar");
-        btnEntrar.addActionListener(this::btnEntrarActionPerformed);
-
-        lblRegistro.setText("¿No tienes cuenta? Regístrate");
-
-        lblObligatorio.setText("* Campo obligatorio");
+        lblContrasena.setText("Contraseña*");
+        pnlDatos.add(lblContrasena);
 
         txtContrasena.setColumns(12);
+        pnlDatos.add(txtContrasena);
+        pnlDatos.add(lblVacio);
 
         chkMostrar.setText("Mostrar contraseña");
         chkMostrar.addActionListener(this::chkMostrarActionPerformed);
+        pnlDatos.add(chkMostrar);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnSalir)
-                .addGap(157, 157, 157)
-                .addComponent(btnEntrar)
-                .addGap(214, 214, 214))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(32, 32, 32)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblUsuario)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblContrasena)
-                            .addComponent(lblObligatorio))
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(0, 0, Short.MAX_VALUE)
-                                .addComponent(chkMostrar))
-                            .addComponent(txtContrasena, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtUsuario))
-                        .addGap(166, 166, 166))))
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(269, 269, 269)
-                        .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(262, 262, 262)
-                        .addComponent(lblRegistro)))
-                .addContainerGap(281, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(47, 47, 47)
-                .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 17, Short.MAX_VALUE)
-                .addComponent(lblUsuario)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(24, 24, 24)
-                .addComponent(lblContrasena)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtContrasena, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(chkMostrar)
-                .addGap(25, 25, 25)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnSalir)
-                    .addComponent(btnEntrar))
-                .addGap(32, 32, 32)
-                .addComponent(lblRegistro)
-                .addGap(50, 50, 50)
-                .addComponent(lblObligatorio, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(27, 27, 27))
-        );
+        lblObligatorio.setText("* Campo obligatorio");
+        pnlDatos.add(lblObligatorio);
+
+        lblRegistro.setText("¿No tienes cuenta? Regístrate");
+        pnlDatos.add(lblRegistro);
+
+        getContentPane().add(pnlDatos, java.awt.BorderLayout.CENTER);
+
+        btnSalir.setText("Salir");
+        btnSalir.addActionListener(this::btnSalirActionPerformed);
+        pnlBotones.add(btnSalir);
+
+        btnEntrar.setText("Entrar");
+        btnEntrar.addActionListener(this::btnEntrarActionPerformed);
+        pnlBotones.add(btnEntrar);
+
+        getContentPane().add(pnlBotones, java.awt.BorderLayout.SOUTH);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -205,6 +163,9 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
     private javax.swing.JLabel lblRegistro;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JLabel lblUsuario;
+    private javax.swing.JLabel lblVacio;
+    private javax.swing.JPanel pnlBotones;
+    private javax.swing.JPanel pnlDatos;
     private javax.swing.JPasswordField txtContrasena;
     private javax.swing.JTextField txtUsuario;
     // End of variables declaration//GEN-END:variables
