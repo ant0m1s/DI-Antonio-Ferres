@@ -31,6 +31,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jMenuItem1 = new javax.swing.JMenuItem();
         lblNombre = new javax.swing.JLabel();
+        pnlContenido = new javax.swing.JPanel();
+        lblContenido = new javax.swing.JLabel();
+        pnlBotones = new javax.swing.JPanel();
+        btnCerrarSesion = new javax.swing.JButton();
+        btnSalir = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenu2 = new javax.swing.JMenu();
@@ -42,7 +47,29 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         setTitle("Animeteca");
 
         lblNombre.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblNombre.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblNombre.setText("Animeteca");
+        lblNombre.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 10, 10, 10));
+        getContentPane().add(lblNombre, java.awt.BorderLayout.NORTH);
+
+        pnlContenido.setLayout(new java.awt.BorderLayout());
+
+        lblContenido.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblContenido.setText("Tabla de animes **PROXIMAMENTE**");
+        pnlContenido.add(lblContenido, java.awt.BorderLayout.CENTER);
+
+        getContentPane().add(pnlContenido, java.awt.BorderLayout.CENTER);
+
+        pnlBotones.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+
+        btnCerrarSesion.setText("Cerrar sesión");
+        btnCerrarSesion.addActionListener(this::btnCerrarSesionActionPerformed);
+        pnlBotones.add(btnCerrarSesion);
+
+        btnSalir.setText("Salir");
+        pnlBotones.add(btnSalir);
+
+        getContentPane().add(pnlBotones, java.awt.BorderLayout.SOUTH);
 
         jMenu1.setText("Archivo");
         jMenuBar1.add(jMenu1);
@@ -55,25 +82,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         setJMenuBar(jMenuBar1);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(260, 260, 260)
-                .addComponent(lblNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(311, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(121, 121, 121)
-                .addComponent(lblNombre)
-                .addContainerGap(274, Short.MAX_VALUE))
-        );
-
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnCerrarSesionActionPerformed
 
     /**
      * @param args the command line arguments
@@ -101,11 +115,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCerrarSesion;
+    private javax.swing.JButton btnSalir;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenu jMenu3;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
+    private javax.swing.JLabel lblContenido;
     private javax.swing.JLabel lblNombre;
+    private javax.swing.JPanel pnlBotones;
+    private javax.swing.JPanel pnlContenido;
     // End of variables declaration//GEN-END:variables
 }
