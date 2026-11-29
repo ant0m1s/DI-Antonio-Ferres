@@ -36,7 +36,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pnlBotones = new javax.swing.JPanel();
         btnCerrarSesion = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
-        jMenuBar1 = new javax.swing.JMenuBar();
+        mnuBarra = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenu2 = new javax.swing.JMenu();
         jMenu3 = new javax.swing.JMenu();
@@ -52,10 +52,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         lblNombre.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 10, 10, 10));
         getContentPane().add(lblNombre, java.awt.BorderLayout.NORTH);
 
+        pnlContenido.setPreferredSize(new java.awt.Dimension(700, 350));
         pnlContenido.setLayout(new java.awt.BorderLayout());
 
         lblContenido.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblContenido.setText("Tabla de animes **PROXIMAMENTE**");
+        lblContenido.setText("Tabla de animes (Hito 2)");
         pnlContenido.add(lblContenido, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(pnlContenido, java.awt.BorderLayout.CENTER);
@@ -67,27 +68,33 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pnlBotones.add(btnCerrarSesion);
 
         btnSalir.setText("Salir");
+        btnSalir.addActionListener(this::btnSalirActionPerformed);
         pnlBotones.add(btnSalir);
 
         getContentPane().add(pnlBotones, java.awt.BorderLayout.SOUTH);
 
         jMenu1.setText("Archivo");
-        jMenuBar1.add(jMenu1);
+        mnuBarra.add(jMenu1);
 
         jMenu2.setText("Animes");
-        jMenuBar1.add(jMenu2);
+        mnuBarra.add(jMenu2);
 
         jMenu3.setText("Ayuda");
-        jMenuBar1.add(jMenu3);
+        mnuBarra.add(jMenu3);
 
-        setJMenuBar(jMenuBar1);
+        setJMenuBar(mnuBarra);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
-        // TODO add your handling code here:
+        new VentanaInicioSesion().setVisible(true);
+        dispose();
     }//GEN-LAST:event_btnCerrarSesionActionPerformed
+
+    private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_btnSalirActionPerformed
 
     /**
      * @param args the command line arguments
@@ -120,10 +127,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenu jMenu3;
-    private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JLabel lblContenido;
     private javax.swing.JLabel lblNombre;
+    private javax.swing.JMenuBar mnuBarra;
     private javax.swing.JPanel pnlBotones;
     private javax.swing.JPanel pnlContenido;
     // End of variables declaration//GEN-END:variables
