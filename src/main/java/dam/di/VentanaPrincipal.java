@@ -30,6 +30,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void initComponents() {
 
         jMenuItem1 = new javax.swing.JMenuItem();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMenu2 = new javax.swing.JMenu();
         lblNombre = new javax.swing.JLabel();
         pnlContenido = new javax.swing.JPanel();
         lblContenido = new javax.swing.JLabel();
@@ -37,11 +40,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         btnCerrarSesion = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
         mnuBarra = new javax.swing.JMenuBar();
-        jMenu1 = new javax.swing.JMenu();
-        jMenu2 = new javax.swing.JMenu();
-        jMenu3 = new javax.swing.JMenu();
+        mnuArchivo = new javax.swing.JMenu();
+        mnuAnimes = new javax.swing.JMenu();
+        mnuAyuda = new javax.swing.JMenu();
 
         jMenuItem1.setText("jMenuItem1");
+
+        jMenu1.setText("File");
+        jMenuBar1.add(jMenu1);
+
+        jMenu2.setText("Edit");
+        jMenuBar1.add(jMenu2);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Animeteca");
@@ -73,14 +82,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         getContentPane().add(pnlBotones, java.awt.BorderLayout.SOUTH);
 
-        jMenu1.setText("Archivo");
-        mnuBarra.add(jMenu1);
+        mnuArchivo.setMnemonic('A');
+        mnuArchivo.setText("Archivo");
+        mnuArchivo.setToolTipText("");
+        mnuBarra.add(mnuArchivo);
 
-        jMenu2.setText("Animes");
-        mnuBarra.add(jMenu2);
+        mnuAnimes.setMnemonic('N');
+        mnuAnimes.setText("Animes");
+        mnuBarra.add(mnuAnimes);
 
-        jMenu3.setText("Ayuda");
-        mnuBarra.add(jMenu3);
+        mnuAyuda.setMnemonic('Y');
+        mnuAyuda.setText("Ayuda");
+        mnuBarra.add(mnuAyuda);
 
         setJMenuBar(mnuBarra);
 
@@ -126,10 +139,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnSalir;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
-    private javax.swing.JMenu jMenu3;
+    private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JLabel lblContenido;
     private javax.swing.JLabel lblNombre;
+    private javax.swing.JMenu mnuAnimes;
+    private javax.swing.JMenu mnuArchivo;
+    private javax.swing.JMenu mnuAyuda;
     private javax.swing.JMenuBar mnuBarra;
     private javax.swing.JPanel pnlBotones;
     private javax.swing.JPanel pnlContenido;
