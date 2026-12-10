@@ -11,7 +11,7 @@ import javax.swing.JOptionPane;
  * @author anton
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
     /**
@@ -125,6 +125,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         mnuAyuda.setText("Ayuda");
 
         mniAcercaDe.setText("Acerca de");
+        mniAcercaDe.addActionListener(this::mniAcercaDeActionPerformed);
         mnuAyuda.add(mniAcercaDe);
 
         mnbPrincipal.add(mnuAyuda);
@@ -144,7 +145,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_btnSalirActionPerformed
 
     private void mnuArchivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuArchivoActionPerformed
-        
+
     }//GEN-LAST:event_mnuArchivoActionPerformed
 
     private void mniNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniNuevoActionPerformed
@@ -158,6 +159,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void mniCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniCerrarSesionActionPerformed
         btnCerrarSesionActionPerformed(evt);
     }//GEN-LAST:event_mniCerrarSesionActionPerformed
+
+    private void mniAcercaDeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniAcercaDeActionPerformed
+        JOptionPane.showMessageDialog(this,
+                "AnimeTeca\nVersión 0.2 (Hito 2)\n\n"
+                + "Hecho por Antonio M. Ferres Torres\n2.º DAM · Desarrollo de Interfaces",
+                "Acerca de AnimeTeca",
+                JOptionPane.INFORMATION_MESSAGE);
+
+    }//GEN-LAST:event_mniAcercaDeActionPerformed
 
     /**
      * @param args the command line arguments
