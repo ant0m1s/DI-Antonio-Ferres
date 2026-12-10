@@ -4,6 +4,8 @@
  */
 package dam.di;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author anton
@@ -91,8 +93,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         mnuArchivo.setMnemonic('A');
         mnuArchivo.setText("Archivo");
         mnuArchivo.setToolTipText("");
+        mnuArchivo.addActionListener(this::mnuArchivoActionPerformed);
 
         mniCerrarSesion.setText("Cerrar sesión");
+        mniCerrarSesion.addActionListener(this::mniCerrarSesionActionPerformed);
         mnuArchivo.add(mniCerrarSesion);
         mnuArchivo.add(jSeparator1);
 
@@ -107,10 +111,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         mniNuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniNuevo.setText("Añadir anime...");
+        mniNuevo.addActionListener(this::mniNuevoActionPerformed);
         mnuAnimes.add(mniNuevo);
 
         mniListado.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_L, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniListado.setText("Listado");
+        mniListado.addActionListener(this::mniListadoActionPerformed);
         mnuAnimes.add(mniListado);
 
         mnbPrincipal.add(mnuAnimes);
@@ -136,6 +142,22 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
         System.exit(0);
     }//GEN-LAST:event_btnSalirActionPerformed
+
+    private void mnuArchivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuArchivoActionPerformed
+        
+    }//GEN-LAST:event_mnuArchivoActionPerformed
+
+    private void mniNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniNuevoActionPerformed
+        JOptionPane.showMessageDialog(this, "Disponible próximamente");
+    }//GEN-LAST:event_mniNuevoActionPerformed
+
+    private void mniListadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniListadoActionPerformed
+        JOptionPane.showMessageDialog(this, "Disponible próximamente");
+    }//GEN-LAST:event_mniListadoActionPerformed
+
+    private void mniCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniCerrarSesionActionPerformed
+        btnCerrarSesionActionPerformed(evt);
+    }//GEN-LAST:event_mniCerrarSesionActionPerformed
 
     /**
      * @param args the command line arguments
