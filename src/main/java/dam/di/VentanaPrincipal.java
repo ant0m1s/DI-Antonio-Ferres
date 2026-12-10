@@ -39,10 +39,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pnlBotones = new javax.swing.JPanel();
         btnCerrarSesion = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
-        mnuBarra = new javax.swing.JMenuBar();
+        mnbPrincipal = new javax.swing.JMenuBar();
         mnuArchivo = new javax.swing.JMenu();
+        mniCerrarSesion = new javax.swing.JMenuItem();
+        jSeparator1 = new javax.swing.JPopupMenu.Separator();
+        mniSalir = new javax.swing.JMenuItem();
         mnuAnimes = new javax.swing.JMenu();
+        mniNuevo = new javax.swing.JMenuItem();
+        mniListado = new javax.swing.JMenuItem();
         mnuAyuda = new javax.swing.JMenu();
+        mniAcercaDe = new javax.swing.JMenuItem();
 
         jMenuItem1.setText("jMenuItem1");
 
@@ -85,17 +91,39 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         mnuArchivo.setMnemonic('A');
         mnuArchivo.setText("Archivo");
         mnuArchivo.setToolTipText("");
-        mnuBarra.add(mnuArchivo);
+
+        mniCerrarSesion.setText("Cerrar sesión");
+        mnuArchivo.add(mniCerrarSesion);
+        mnuArchivo.add(jSeparator1);
+
+        mniSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniSalir.setText("Salir");
+        mnuArchivo.add(mniSalir);
+
+        mnbPrincipal.add(mnuArchivo);
 
         mnuAnimes.setMnemonic('N');
         mnuAnimes.setText("Animes");
-        mnuBarra.add(mnuAnimes);
+
+        mniNuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniNuevo.setText("Añadir anime...");
+        mnuAnimes.add(mniNuevo);
+
+        mniListado.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_L, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniListado.setText("Listado");
+        mnuAnimes.add(mniListado);
+
+        mnbPrincipal.add(mnuAnimes);
 
         mnuAyuda.setMnemonic('Y');
         mnuAyuda.setText("Ayuda");
-        mnuBarra.add(mnuAyuda);
 
-        setJMenuBar(mnuBarra);
+        mniAcercaDe.setText("Acerca de");
+        mnuAyuda.add(mniAcercaDe);
+
+        mnbPrincipal.add(mnuAyuda);
+
+        setJMenuBar(mnbPrincipal);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -141,12 +169,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
+    private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JLabel lblContenido;
     private javax.swing.JLabel lblNombre;
+    private javax.swing.JMenuBar mnbPrincipal;
+    private javax.swing.JMenuItem mniAcercaDe;
+    private javax.swing.JMenuItem mniCerrarSesion;
+    private javax.swing.JMenuItem mniListado;
+    private javax.swing.JMenuItem mniNuevo;
+    private javax.swing.JMenuItem mniSalir;
     private javax.swing.JMenu mnuAnimes;
     private javax.swing.JMenu mnuArchivo;
     private javax.swing.JMenu mnuAyuda;
-    private javax.swing.JMenuBar mnuBarra;
     private javax.swing.JPanel pnlBotones;
     private javax.swing.JPanel pnlContenido;
     // End of variables declaration//GEN-END:variables
