@@ -23,3 +23,6 @@
     - Extras: Casillas 'Mostrar contraseña'
 - **Reto 2: Inicio de sesión con BorderLayout, GridLayout y FlowLayout (aplicando layouts)**
     - Ventana principal con el nombre arriba, tabla en el centro y los botones (*Cerrar sesión* y *Salir*) abajo a la derecha
+
+### Hito 2
+- En curso: Menú, Acerca de, salir con confirmación y clase de datos
