@@ -21,6 +21,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
     }
+    
+    private void confirmarSalida() {
+        int respuesta = JOptionPane.showConfirmDialog(this,
+                "¿Seguro que quieres salir de AnimeTeca?",
+                "Salir", JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE);
+        if (respuesta == JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -102,6 +112,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         mniSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniSalir.setText("Salir");
+        mniSalir.addActionListener(this::mniSalirActionPerformed);
         mnuArchivo.add(mniSalir);
 
         mnbPrincipal.add(mnuArchivo);
@@ -141,7 +152,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCerrarSesionActionPerformed
 
     private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
-        System.exit(0);
+        confirmarSalida();
     }//GEN-LAST:event_btnSalirActionPerformed
 
     private void mnuArchivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuArchivoActionPerformed
@@ -168,6 +179,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 JOptionPane.INFORMATION_MESSAGE);
 
     }//GEN-LAST:event_mniAcercaDeActionPerformed
+
+    private void mniSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniSalirActionPerformed
+        confirmarSalida();
+    }//GEN-LAST:event_mniSalirActionPerformed
 
     /**
      * @param args the command line arguments
