@@ -94,6 +94,11 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
 
         lblRegistro.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblRegistro.setText("¿No tienes cuenta? Regístrate");
+        lblRegistro.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblRegistroMouseClicked(evt);
+            }
+        });
         pnlSur.add(lblRegistro, java.awt.BorderLayout.CENTER);
 
         lblObligatorio.setText("* Campo obligatorio");
@@ -134,6 +139,10 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
     private void chkMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkMostrarActionPerformed
         txtContrasena.setEchoChar(chkMostrar.isSelected() ? (char) 0 : '•');
     }//GEN-LAST:event_chkMostrarActionPerformed
+
+    private void lblRegistroMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblRegistroMouseClicked
+       JOptionPane.showMessageDialog(this, "Disponible próximamente.");
+    }//GEN-LAST:event_lblRegistroMouseClicked
 
     /**
      * @param args the command line arguments

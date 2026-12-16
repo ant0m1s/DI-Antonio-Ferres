@@ -51,6 +51,7 @@ Textos tal y como aparecen en el programa (título de la ventana del aviso entre
 - Si falta un campo obligatorio en el formulario (aviso «Revisa el formulario»): «Escribe el título para poder guardar.» / «Elige un género para poder guardar.» El cursor va al campo que falta.
 - Si la nota no es un número (aviso «Revisa el formulario»): «La nota debe ser un número entre 0 y 10 (por ejemplo, 9,5)»
 - Si la nota está fuera de rango (aviso «Revisa el formulario»): «La nota debe ser un número entre 0 y 10 (por ejemplo, 8,5)»
+- Al pulsar «¿No tienes cuenta? Regístrate» en el inicio de sesión: «Disponible próximamente.»
 - Al pulsar Listado: «Disponible próximamente»
 - Acerca de (información «Acerca de AnimeTeca»): «AnimeTeca · Versión 0.2 (Hito 2) · Hecho por Antonio M. Ferres Torres · 2.º DAM · Desarrollo de Interfaces»
 - Al salir (pregunta «Salir»): «¿Seguro que quieres salir de AnimeTeca?» con los botones [Sí] y [No].

@@ -14,7 +14,7 @@ public class PruebaAnime {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        Anime anime = new Anime("Naruto Shippueden", "Studio Pierrot", 2007, 500, 85, "Shonen", "Terminado", true);
+        Anime anime = new Anime("Naruto Shippueden", "Studio Pierrot", 2007, 500, 8.5, "Shonen", "Terminado", true);
         System.out.println(anime);
 
         anime.setMiNota(9.0);
