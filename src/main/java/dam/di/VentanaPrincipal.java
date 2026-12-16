@@ -88,6 +88,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         mnuAnimes = new javax.swing.JMenu();
         mniNuevo = new javax.swing.JMenuItem();
         mniEditar = new javax.swing.JMenuItem();
+        mniBorrar = new javax.swing.JMenuItem();
         mniListado = new javax.swing.JMenuItem();
         mnuAyuda = new javax.swing.JMenu();
         mniAcercaDe = new javax.swing.JMenuItem();
@@ -171,6 +172,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pnlInferior.add(lblContador, java.awt.BorderLayout.WEST);
 
         btnBorrar.setText("Eliminar");
+        btnBorrar.addActionListener(this::btnBorrarActionPerformed);
         pnlInferior.add(btnBorrar, java.awt.BorderLayout.EAST);
 
         pnlContenido.add(pnlInferior, java.awt.BorderLayout.SOUTH);
@@ -218,6 +220,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         mniEditar.setText("Editar...");
         mniEditar.addActionListener(this::mniEditarActionPerformed);
         mnuAnimes.add(mniEditar);
+
+        mniBorrar.setText("Eliminar");
+        mniBorrar.addActionListener(this::mniBorrarActionPerformed);
+        mnuAnimes.add(mniBorrar);
 
         mniListado.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_L, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniListado.setText("Listado");
@@ -288,6 +294,27 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         mniEditarActionPerformed(evt);
     }//GEN-LAST:event_btnEditarActionPerformed
 
+    private void mniBorrarActionPerformed(java.awt.event.ActionEvent evt) {
+        int posicion = animeSeleccionado();
+        if (posicion == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona en la tabla el anime que quieres eliminar.",
+                    "Eliminar anime", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        Anime anime = animes.get(posicion);
+        int respuesta = JOptionPane.showConfirmDialog(this,
+                "¿Seguro que quieres eliminar \"" + anime.getTitulo() + "\"?\nNo se puede deshacer.",
+                "Eliminar anime", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (respuesta == JOptionPane.YES_OPTION) {
+            animes.remove(posicion);
+            refrescarTabla();
+        }
+    }
+
+    private void btnBorrarActionPerformed(java.awt.event.ActionEvent evt) {
+        mniBorrarActionPerformed(evt);
+    }
+
     private void mniListadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniListadoActionPerformed
         JOptionPane.showMessageDialog(this, "Disponible próximamente");
     }//GEN-LAST:event_mniListadoActionPerformed
@@ -350,6 +377,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JLabel lblNombre;
     private javax.swing.JMenuBar mnbPrincipal;
     private javax.swing.JMenuItem mniAcercaDe;
+    private javax.swing.JMenuItem mniBorrar;
     private javax.swing.JMenuItem mniCerrarSesion;
     private javax.swing.JMenuItem mniEditar;
     private javax.swing.JMenuItem mniListado;
