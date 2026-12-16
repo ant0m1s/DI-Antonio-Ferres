@@ -4,12 +4,14 @@
  */
 package dam.di;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author anton
  */
 public class FormularioAnime extends javax.swing.JDialog {
-    
+
     private Anime anime = null;
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormularioAnime.class.getName());
@@ -26,6 +28,12 @@ public class FormularioAnime extends javax.swing.JDialog {
 
     public Anime getAnime() {
         return anime;
+    }
+
+    private void avisar(String mensaje, javax.swing.JComponent campo) {
+        JOptionPane.showMessageDialog(this, mensaje, "Revisa el formulario",
+                JOptionPane.WARNING_MESSAGE);
+        campo.requestFocusInWindow();
     }
 
     /**
@@ -142,9 +150,11 @@ public class FormularioAnime extends javax.swing.JDialog {
         pnlBotones.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
 
         btnCancelar.setText("Cancelar");
+        btnCancelar.addActionListener(this::btnCancelarActionPerformed);
         pnlBotones.add(btnCancelar);
 
         btnGuardar.setText("Guardar");
+        btnGuardar.addActionListener(this::btnGuardarActionPerformed);
         pnlBotones.add(btnGuardar);
 
         pnlSur.add(pnlBotones, java.awt.BorderLayout.EAST);
@@ -153,6 +163,48 @@ public class FormularioAnime extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+        String titulo = txtTitulo.getText().trim();
+        String estudio = txtEstudio.getText().trim();
+        int anio = (Integer) spnAnio.getValue();
+        int episodios = (Integer) spnEpisodios.getValue();
+        String genero = (String) cmbGenero.getSelectedItem();
+        String textoNota = txtNota.getText().trim().replace(',', '.');
+        String estado = rdbViendo.isSelected() ? "Viendo"
+                : rdbTerminado.isSelected() ? "Terminado" : "Pendiente";
+        boolean recomendado = chkRecomendado.isSelected();
+
+        if (titulo.isEmpty()) {
+            avisar("Escribe el título para poder guardar.", txtTitulo);
+            return;
+        }
+        if (cmbGenero.getSelectedIndex() == 0) {
+            avisar("Elige un género para poder guardar.", cmbGenero);
+            return;
+        }
+
+        double nota = 0;
+        if (!textoNota.isEmpty()) {
+            try {
+                nota = Double.parseDouble(textoNota);
+            } catch (NumberFormatException e) {
+                avisar("La nota debe ser un número entre 0 y 10 (por ejemplo, 9,5)", txtNota);
+                return;
+            }
+            if (nota < 0 || nota > 10) {
+                avisar("La nota debe ser un número entre 0 y 10 (por ejemplo, 8,5)", txtNota);
+                return;
+            }
+        }
+
+        anime = new Anime(titulo, estudio, anio, episodios, nota, genero, estado, recomendado);
+        dispose();
+    }//GEN-LAST:event_btnGuardarActionPerformed
+
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**
      * @param args the command line arguments
