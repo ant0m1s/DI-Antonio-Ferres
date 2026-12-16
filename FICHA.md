@@ -31,15 +31,15 @@ Obligatorios (marcados con `*`): Título, Género y Estado. La lista de géneros
 
 - **Menús y sus opciones:**
   - Archivo: Cerrar sesión, Salir (`Ctrl+Q`)
-  - Animes: Añadir anime… (`Ctrl+N`), Listado (`Ctrl+L`)
+  - Animes: Añadir anime… (`Ctrl+N`), Editar… (`Ctrl+E`), Eliminar, Listado (`Ctrl+L`)
   - Ayuda: Acerca de
 - **Columnas de la tabla:** Título, Género, Mi nota, Estado
 
 ### Qué hace cada botón
 
 - Inicio de sesión › **Entrar** (o tecla Intro): comprueba el usuario y la contraseña y abre la ventana principal. **Salir**: cierra la aplicación. **Mostrar contraseña** (casilla): enseña u oculta la contraseña. **Regístrate**: de momento muestra «Disponible próximamente.»
-- Ventana principal › **Añadir anime…**: abre el formulario de alta vacío. **Listado**: de momento muestra «Disponible próximamente» (será la tabla). **Acerca de**: muestra el nombre de la aplicación, la versión y el autor. **Cerrar sesión** (botón y menú): vuelve al inicio de sesión sin preguntar. **Salir** (botón, menú, `Ctrl+Q` y la X): pregunta antes de cerrar la aplicación.
-- Ventana principal (próximamente, con la tabla) › **Editar** (o doble clic en una fila): abre el formulario con los datos del anime seleccionado. **Eliminar** (separado de los demás): pide confirmación y borra el anime seleccionado. El buscador filtra la tabla por título mientras escribes.
+- Ventana principal › **Añadir anime…** (botón y menú): abre el formulario de alta vacío. **Listado**: quita la búsqueda y vuelve a mostrar todos los animes. **Acerca de**: muestra el nombre de la aplicación, la versión y el autor. **Cerrar sesión** (botón y menú): vuelve al inicio de sesión sin preguntar. **Salir** (botón, menú, `Ctrl+Q` y la X): pregunta antes de cerrar la aplicación.
+- Ventana principal (tabla) › **Editar…** (botón y menú): abre el formulario, con el título «AnimeTeca - Editar Anime» y los datos del anime seleccionado; al guardar, sustituye al anterior. **Eliminar** (botón separado de los demás, abajo a la derecha, y menú): pide confirmación y borra el anime seleccionado. El buscador filtra la tabla por título mientras escribes, sin distinguir mayúsculas. Al pulsar una cabecera, la tabla se ordena por esa columna.
 - Formulario › **Guardar** (o tecla Intro): comprueba los datos, guarda el anime y cierra el formulario. **Cancelar** (o la X): cierra sin guardar.
 
 ### Mensajes
@@ -52,10 +52,9 @@ Textos tal y como aparecen en el programa (título de la ventana del aviso entre
 - Si la nota no es un número (aviso «Revisa el formulario»): «La nota debe ser un número entre 0 y 10 (por ejemplo, 9,5)»
 - Si la nota está fuera de rango (aviso «Revisa el formulario»): «La nota debe ser un número entre 0 y 10 (por ejemplo, 8,5)»
 - Al pulsar «¿No tienes cuenta? Regístrate» en el inicio de sesión: «Disponible próximamente.»
-- Al pulsar Listado: «Disponible próximamente»
-- Acerca de (información «Acerca de AnimeTeca»): «AnimeTeca · Versión 0.2 (Hito 2) · Hecho por Antonio M. Ferres Torres · 2.º DAM · Desarrollo de Interfaces»
+- Acerca de (información «Acerca de AnimeTeca»): «AnimeTeca · Versión 0.3 (Hito 2) · Hecho por Antonio M. Ferres Torres · 2.º DAM · Desarrollo de Interfaces»
 - Al salir (pregunta «Salir»): «¿Seguro que quieres salir de AnimeTeca?» con los botones [Sí] y [No].
-- Contador de la ventana principal: «Animes dados de alta: N»
-- Próximamente, con la tabla:
-  - Si se pulsa Editar o Eliminar sin elegir fila: «Selecciona un anime de la tabla.»
-  - Al eliminar: «¿Seguro que quieres eliminar "Naruto Shippuden"? No se puede deshacer.» con los botones [Eliminar] y [Cancelar].
+- Contador de la ventana principal: «N animes en tu lista»
+- Si se pulsa Editar sin elegir fila (información «Editar anime»): «Selecciona en la tabla el anime que quieres editar.»
+- Si se pulsa Eliminar sin elegir fila (información «Eliminar anime»): «Selecciona en la tabla el anime que quieres eliminar.»
+- Al eliminar (aviso «Eliminar anime»): «¿Seguro que quieres eliminar "Naruto Shippuden"? No se puede deshacer.» con los botones [Sí] y [No].

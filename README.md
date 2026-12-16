@@ -28,9 +28,9 @@
 
 ### Hito 2
 
-- En curso: menú, salir, clase de datos y formulario de alta.
+- **Hecho.** Menú, salir con confirmación, clase de datos, formulario de alta y tabla (ver, editar, borrar y buscar).
 - **Reto 3: menú, salir y clase de datos.**
-  - Barra de menú: *Archivo* (Cerrar sesión, Salir `Ctrl+Q`), *Animes* (Añadir anime… `Ctrl+N`, Listado `Ctrl+L`) y *Ayuda* (Acerca de).
+  - Barra de menú: *Archivo* (Cerrar sesión, Salir `Ctrl+Q`), *Animes* (Añadir anime… `Ctrl+N`, Editar… `Ctrl+E`, Eliminar, Listado `Ctrl+L`) y *Ayuda* (Acerca de).
   - *Ayuda › Acerca de* con el nombre de la aplicación, la versión y el autor.
   - Confirmación antes de salir por los tres caminos: el botón *Salir*, *Archivo › Salir* y la X de la ventana.
   - Clase de datos `Anime` con los 8 campos de la ficha, constructor, getters, setters y `toString()`, y `PruebaAnime` para probarla.
@@ -39,3 +39,10 @@
   - *Añadir anime…* abre el formulario y la ventana principal guarda el anime en una lista y muestra cuántos hay.
   - *Guardar* comprueba los datos: avisa si falta el título o el género y si la nota no es un número entre 0 y 10, y lleva el cursor al campo que hay que corregir.
   - *Cancelar* y la X cierran sin guardar.
+- **Reto 5: la tabla (ver, borrar y editar).**
+  - Tabla en la ventana principal con las columnas de la ficha: Título, Género, Mi nota y Estado. No se puede escribir en las celdas, se ordena al pulsar la cabecera y solo se elige una fila.
+  - *Añadir anime…*, *Editar…* (`Ctrl+E`) y *Eliminar*, como botones y en el menú *Animes*. *Eliminar* va separado, abajo a la derecha, como en el boceto 2.
+  - *Editar…* abre el mismo formulario relleno con el anime elegido y lo sustituye al guardar; *Cancelar* no cambia nada.
+  - *Eliminar* pregunta antes, diciendo qué anime se va a borrar, y avisa de que no se puede deshacer.
+  - Si no hay fila elegida, *Editar* y *Eliminar* avisan de qué hacer.
+  - Extra: buscador por título mientras se escribe, sin distinguir mayúsculas; *Animes › Listado* quita la búsqueda.

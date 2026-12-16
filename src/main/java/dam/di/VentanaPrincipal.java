@@ -4,8 +4,9 @@
  */
 package dam.di;
 
-import javax.swing.JOptionPane;
 import java.util.regex.Pattern;
+
+import javax.swing.JOptionPane;
 import javax.swing.RowFilter;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
@@ -347,7 +348,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     private void mniAcercaDeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniAcercaDeActionPerformed
         JOptionPane.showMessageDialog(this,
-                "AnimeTeca\nVersión 0.2 (Hito 2)\n\n"
+                "AnimeTeca\nVersión 0.3 (Hito 3)\n\n"
                 + "Hecho por Antonio M. Ferres Torres\n2.º DAM · Desarrollo de Interfaces",
                 "Acerca de AnimeTeca",
                 JOptionPane.INFORMATION_MESSAGE);
