@@ -46,11 +46,34 @@
       </Layout>
       <SubComponents>
         <Container class="javax.swing.JPanel" name="pnlDatosAnime">
+          <Properties>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
+                <TitledBorder title="Datos Anime"/>
+              </Border>
+            </Property>
+          </Properties>
 
           <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout">
             <Property name="columns" type="int" value="2"/>
             <Property name="horizontalGap" type="int" value="10"/>
             <Property name="rows" type="int" value="5"/>
+            <Property name="verticalGap" type="int" value="8"/>
+          </Layout>
+        </Container>
+        <Container class="javax.swing.JPanel" name="pnlValoracion">
+          <Properties>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
+                <TitledBorder title="Valoraci&#xf3;n"/>
+              </Border>
+            </Property>
+          </Properties>
+
+          <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout">
+            <Property name="columns" type="int" value="1"/>
+            <Property name="horizontalGap" type="int" value="10"/>
+            <Property name="rows" type="int" value="7"/>
             <Property name="verticalGap" type="int" value="8"/>
           </Layout>
         </Container>

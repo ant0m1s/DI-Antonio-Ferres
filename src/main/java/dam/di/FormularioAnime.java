@@ -31,6 +31,7 @@ public class FormularioAnime extends javax.swing.JDialog {
 
         pnlCentro = new javax.swing.JPanel();
         pnlDatosAnime = new javax.swing.JPanel();
+        pnlValoracion = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("AnimeTeca - Añadir Anime");
@@ -40,8 +41,13 @@ public class FormularioAnime extends javax.swing.JDialog {
         pnlCentro.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 5, 10));
         pnlCentro.setLayout(new java.awt.GridLayout(1, 2, 10, 0));
 
+        pnlDatosAnime.setBorder(javax.swing.BorderFactory.createTitledBorder("Datos Anime"));
         pnlDatosAnime.setLayout(new java.awt.GridLayout(5, 2, 10, 8));
         pnlCentro.add(pnlDatosAnime);
+
+        pnlValoracion.setBorder(javax.swing.BorderFactory.createTitledBorder("Valoración"));
+        pnlValoracion.setLayout(new java.awt.GridLayout(7, 1, 10, 8));
+        pnlCentro.add(pnlValoracion);
 
         getContentPane().add(pnlCentro, java.awt.BorderLayout.CENTER);
 
@@ -88,5 +94,6 @@ public class FormularioAnime extends javax.swing.JDialog {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel pnlCentro;
     private javax.swing.JPanel pnlDatosAnime;
+    private javax.swing.JPanel pnlValoracion;
     // End of variables declaration//GEN-END:variables
 }
