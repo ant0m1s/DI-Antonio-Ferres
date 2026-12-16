@@ -29,6 +29,7 @@ public class FormularioAnime extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        grpEstado = new javax.swing.ButtonGroup();
         pnlCentro = new javax.swing.JPanel();
         pnlDatosAnime = new javax.swing.JPanel();
         lblTitulo = new javax.swing.JLabel();
@@ -52,6 +53,8 @@ public class FormularioAnime extends javax.swing.JDialog {
         pnlSur = new javax.swing.JPanel();
         lblObligatorio = new javax.swing.JLabel();
         pnlBotones = new javax.swing.JPanel();
+        btnCancelar = new javax.swing.JButton();
+        btnGuardar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("AnimeTeca - Añadir Anime");
@@ -81,7 +84,7 @@ public class FormularioAnime extends javax.swing.JDialog {
         lblGenero.setText("Género*");
         pnlDatosAnime.add(lblGenero);
 
-        cmbGenero.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Shōnen", "Shōjo", "Seinen", "Isekai", "Mecha", "Fantasía", "Ciencia ficción", "Deportes", "Slice of life", "Terror" }));
+        cmbGenero.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecciona un género", "Shōnen", "Shōjo", "Seinen", "Isekai", "Mecha", "Fantasía", "Ciencia ficción", "Deportes", "Slice of life", "Terror" }));
         pnlDatosAnime.add(cmbGenero);
 
         lblEpisodios.setText("Nº episodios");
@@ -102,13 +105,16 @@ public class FormularioAnime extends javax.swing.JDialog {
         lblEstado.setText("Estado*");
         pnlValoracion.add(lblEstado);
 
+        grpEstado.add(rdbViendo);
         rdbViendo.setSelected(true);
         rdbViendo.setText("Viendo");
         pnlValoracion.add(rdbViendo);
 
+        grpEstado.add(rdbTerminado);
         rdbTerminado.setText("Terminado");
         pnlValoracion.add(rdbTerminado);
 
+        grpEstado.add(rdbPendiente);
         rdbPendiente.setText("Pendiente");
         pnlValoracion.add(rdbPendiente);
 
@@ -126,6 +132,13 @@ public class FormularioAnime extends javax.swing.JDialog {
         pnlSur.add(lblObligatorio, java.awt.BorderLayout.WEST);
 
         pnlBotones.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+
+        btnCancelar.setText("Cancelar");
+        pnlBotones.add(btnCancelar);
+
+        btnGuardar.setText("Guardar");
+        pnlBotones.add(btnGuardar);
+
         pnlSur.add(pnlBotones, java.awt.BorderLayout.EAST);
 
         getContentPane().add(pnlSur, java.awt.BorderLayout.SOUTH);
@@ -171,8 +184,11 @@ public class FormularioAnime extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCancelar;
+    private javax.swing.JButton btnGuardar;
     private javax.swing.JCheckBox chkRecomendado;
     private javax.swing.JComboBox<String> cmbGenero;
+    private javax.swing.ButtonGroup grpEstado;
     private javax.swing.JLabel lblAnio;
     private javax.swing.JLabel lblEpisodios;
     private javax.swing.JLabel lblEstado;
