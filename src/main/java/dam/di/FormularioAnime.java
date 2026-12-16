@@ -10,6 +10,8 @@ package dam.di;
  */
 public class FormularioAnime extends javax.swing.JDialog {
     
+    private Anime anime = null;
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormularioAnime.class.getName());
 
     /**
@@ -18,6 +20,12 @@ public class FormularioAnime extends javax.swing.JDialog {
     public FormularioAnime(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(parent);
+        getRootPane().setDefaultButton(btnGuardar);
+    }
+
+    public Anime getAnime() {
+        return anime;
     }
 
     /**
