@@ -12,6 +12,8 @@ import javax.swing.JOptionPane;
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
 
+    private java.util.List<Anime> animes = new java.util.ArrayList<>();
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
     /**
@@ -47,7 +49,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jMenu2 = new javax.swing.JMenu();
         lblNombre = new javax.swing.JLabel();
         pnlContenido = new javax.swing.JPanel();
-        lblContenido = new javax.swing.JLabel();
+        lblContador = new javax.swing.JLabel();
         pnlBotones = new javax.swing.JPanel();
         btnCerrarSesion = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
@@ -87,9 +89,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pnlContenido.setPreferredSize(new java.awt.Dimension(700, 350));
         pnlContenido.setLayout(new java.awt.BorderLayout());
 
-        lblContenido.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblContenido.setText("Tabla de animes (Hito 2)");
-        pnlContenido.add(lblContenido, java.awt.BorderLayout.CENTER);
+        lblContador.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblContador.setText("Animes dados de alta: 0");
+        pnlContenido.add(lblContador, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(pnlContenido, java.awt.BorderLayout.CENTER);
 
@@ -165,7 +167,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_mnuArchivoActionPerformed
 
     private void mniNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniNuevoActionPerformed
-        JOptionPane.showMessageDialog(this, "Disponible próximamente");
+        FormularioAnime formulario = new FormularioAnime(this, true);
+        formulario.setVisible(true);
+        Anime anime = formulario.getAnime();
+        if (anime != null) {
+            animes.add(anime);
+            lblContador.setText("Animes dados de alta: " + animes.size());
+        }
     }//GEN-LAST:event_mniNuevoActionPerformed
 
     private void mniListadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniListadoActionPerformed
@@ -226,7 +234,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JPopupMenu.Separator jSeparator1;
-    private javax.swing.JLabel lblContenido;
+    private javax.swing.JLabel lblContador;
     private javax.swing.JLabel lblNombre;
     private javax.swing.JMenuBar mnbPrincipal;
     private javax.swing.JMenuItem mniAcercaDe;
