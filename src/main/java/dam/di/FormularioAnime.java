@@ -31,6 +31,16 @@ public class FormularioAnime extends javax.swing.JDialog {
 
         pnlCentro = new javax.swing.JPanel();
         pnlDatosAnime = new javax.swing.JPanel();
+        lblTitulo = new javax.swing.JLabel();
+        txtTitulo = new javax.swing.JTextField();
+        lblEstudio = new javax.swing.JLabel();
+        txtEstudio = new javax.swing.JTextField();
+        lblAnio = new javax.swing.JLabel();
+        spnAnio = new javax.swing.JSpinner();
+        lblGenero = new javax.swing.JLabel();
+        cmbGenero = new javax.swing.JComboBox<>();
+        lblEpisodios = new javax.swing.JLabel();
+        spnEpisodios = new javax.swing.JSpinner();
         pnlValoracion = new javax.swing.JPanel();
         pnlSur = new javax.swing.JPanel();
         lblObligatorio = new javax.swing.JLabel();
@@ -46,6 +56,33 @@ public class FormularioAnime extends javax.swing.JDialog {
 
         pnlDatosAnime.setBorder(javax.swing.BorderFactory.createTitledBorder("Datos Anime"));
         pnlDatosAnime.setLayout(new java.awt.GridLayout(5, 2, 10, 8));
+
+        lblTitulo.setText("Título*");
+        pnlDatosAnime.add(lblTitulo);
+        pnlDatosAnime.add(txtTitulo);
+
+        lblEstudio.setText("Estudio");
+        pnlDatosAnime.add(lblEstudio);
+        pnlDatosAnime.add(txtEstudio);
+
+        lblAnio.setText("Año de estreno");
+        pnlDatosAnime.add(lblAnio);
+
+        spnAnio.setModel(new javax.swing.SpinnerNumberModel(2023, 1950, 2026, 1));
+        pnlDatosAnime.add(spnAnio);
+
+        lblGenero.setText("Género*");
+        pnlDatosAnime.add(lblGenero);
+
+        cmbGenero.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Shōnen", "Shōjo", "Seinen", "Isekai", "Mecha", "Fantasía", "Ciencia ficción", "Deportes", "Slice of life", "Terror" }));
+        pnlDatosAnime.add(cmbGenero);
+
+        lblEpisodios.setText("Nº episodios");
+        pnlDatosAnime.add(lblEpisodios);
+
+        spnEpisodios.setModel(new javax.swing.SpinnerNumberModel(12, 1, 2500, 1));
+        pnlDatosAnime.add(spnEpisodios);
+
         pnlCentro.add(pnlDatosAnime);
 
         pnlValoracion.setBorder(javax.swing.BorderFactory.createTitledBorder("Valoración"));
@@ -106,11 +143,21 @@ public class FormularioAnime extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JComboBox<String> cmbGenero;
+    private javax.swing.JLabel lblAnio;
+    private javax.swing.JLabel lblEpisodios;
+    private javax.swing.JLabel lblEstudio;
+    private javax.swing.JLabel lblGenero;
     private javax.swing.JLabel lblObligatorio;
+    private javax.swing.JLabel lblTitulo;
     private javax.swing.JPanel pnlBotones;
     private javax.swing.JPanel pnlCentro;
     private javax.swing.JPanel pnlDatosAnime;
     private javax.swing.JPanel pnlSur;
     private javax.swing.JPanel pnlValoracion;
+    private javax.swing.JSpinner spnAnio;
+    private javax.swing.JSpinner spnEpisodios;
+    private javax.swing.JTextField txtEstudio;
+    private javax.swing.JTextField txtTitulo;
     // End of variables declaration//GEN-END:variables
 }
