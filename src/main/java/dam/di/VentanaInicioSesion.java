@@ -40,51 +40,47 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         txtUsuario = new javax.swing.JTextField();
         lblContrasena = new javax.swing.JLabel();
         txtContrasena = new javax.swing.JPasswordField();
-        lblVacio = new javax.swing.JLabel();
         chkMostrar = new javax.swing.JCheckBox();
-        lblObligatorio = new javax.swing.JLabel();
-        lblRegistro = new javax.swing.JLabel();
+        pnlSur = new javax.swing.JPanel();
         pnlBotones = new javax.swing.JPanel();
         btnSalir = new javax.swing.JButton();
         btnEntrar = new javax.swing.JButton();
+        lblRegistro = new javax.swing.JLabel();
+        lblObligatorio = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Animeteca - Iniciar Sesión");
 
         lblTitulo.setFont(new java.awt.Font("Segoe Print", 1, 24)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(232, 69, 123));
         lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitulo.setText("Animeteca");
         lblTitulo.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 10, 5, 10));
         getContentPane().add(lblTitulo, java.awt.BorderLayout.NORTH);
 
         pnlDatos.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 30, 10, 30));
-        pnlDatos.setLayout(new java.awt.GridLayout(4, 2, 10, 10));
+        pnlDatos.setLayout(new java.awt.GridLayout(5, 1, 10, 5));
 
-        lblUsuario.setText("Email/Usuario*");
+        lblUsuario.setText("Usuario*");
         pnlDatos.add(lblUsuario);
 
-        txtUsuario.setColumns(12);
+        txtUsuario.setColumns(25);
         txtUsuario.addActionListener(this::txtUsuarioActionPerformed);
         pnlDatos.add(txtUsuario);
 
         lblContrasena.setText("Contraseña*");
         pnlDatos.add(lblContrasena);
 
-        txtContrasena.setColumns(12);
+        txtContrasena.setColumns(25);
         pnlDatos.add(txtContrasena);
-        pnlDatos.add(lblVacio);
 
         chkMostrar.setText("Mostrar contraseña");
         chkMostrar.addActionListener(this::chkMostrarActionPerformed);
         pnlDatos.add(chkMostrar);
 
-        lblObligatorio.setText("* Campo obligatorio");
-        pnlDatos.add(lblObligatorio);
-
-        lblRegistro.setText("¿No tienes cuenta? Regístrate");
-        pnlDatos.add(lblRegistro);
-
         getContentPane().add(pnlDatos, java.awt.BorderLayout.CENTER);
+
+        pnlSur.setLayout(new java.awt.BorderLayout());
 
         btnSalir.setText("Salir");
         btnSalir.addActionListener(this::btnSalirActionPerformed);
@@ -94,7 +90,17 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         btnEntrar.addActionListener(this::btnEntrarActionPerformed);
         pnlBotones.add(btnEntrar);
 
-        getContentPane().add(pnlBotones, java.awt.BorderLayout.SOUTH);
+        pnlSur.add(pnlBotones, java.awt.BorderLayout.NORTH);
+
+        lblRegistro.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblRegistro.setText("¿No tienes cuenta? Regístrate");
+        pnlSur.add(lblRegistro, java.awt.BorderLayout.CENTER);
+
+        lblObligatorio.setText("* Campo obligatorio");
+        lblObligatorio.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 30, 10, 30));
+        pnlSur.add(lblObligatorio, java.awt.BorderLayout.SOUTH);
+
+        getContentPane().add(pnlSur, java.awt.BorderLayout.SOUTH);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -163,9 +169,9 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
     private javax.swing.JLabel lblRegistro;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JLabel lblUsuario;
-    private javax.swing.JLabel lblVacio;
     private javax.swing.JPanel pnlBotones;
     private javax.swing.JPanel pnlDatos;
+    private javax.swing.JPanel pnlSur;
     private javax.swing.JPasswordField txtContrasena;
     private javax.swing.JTextField txtUsuario;
     // End of variables declaration//GEN-END:variables
