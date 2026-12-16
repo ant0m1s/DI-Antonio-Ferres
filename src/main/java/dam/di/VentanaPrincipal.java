@@ -45,11 +45,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         lblNombre = new javax.swing.JLabel();
         pnlContenido = new javax.swing.JPanel();
-        lblContador = new javax.swing.JLabel();
         pnlHerramientas = new javax.swing.JPanel();
         pnlBuscar = new javax.swing.JPanel();
         lblBuscar = new javax.swing.JLabel();
         txtBuscar = new javax.swing.JTextField();
+        pnlAcciones = new javax.swing.JPanel();
+        btnEditar = new javax.swing.JButton();
+        btnNuevo = new javax.swing.JButton();
+        scpAnimes = new javax.swing.JScrollPane();
+        tblAnimes = new javax.swing.JTable();
+        pnlInferior = new javax.swing.JPanel();
+        lblContador = new javax.swing.JLabel();
+        btnBorrar = new javax.swing.JButton();
         pnlBotones = new javax.swing.JPanel();
         btnCerrarSesion = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
@@ -81,23 +88,69 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pnlContenido.setPreferredSize(new java.awt.Dimension(700, 350));
         pnlContenido.setLayout(new java.awt.BorderLayout());
 
-        lblContador.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblContador.setText("Animes dados de alta: 0");
-        pnlContenido.add(lblContador, java.awt.BorderLayout.CENTER);
-
-        pnlHerramientas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        pnlHerramientas.setLayout(new java.awt.BorderLayout());
 
         pnlBuscar.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
-        lblBuscar.setText("Buscar por título");
+        lblBuscar.setText("Buscar por título:");
         pnlBuscar.add(lblBuscar);
 
         txtBuscar.setColumns(14);
         pnlBuscar.add(txtBuscar);
 
-        pnlHerramientas.add(pnlBuscar);
+        pnlHerramientas.add(pnlBuscar, java.awt.BorderLayout.WEST);
+
+        pnlAcciones.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+
+        btnEditar.setText("Editar...");
+        pnlAcciones.add(btnEditar);
+
+        btnNuevo.setText("Añadir anime...");
+        pnlAcciones.add(btnNuevo);
+
+        pnlHerramientas.add(pnlAcciones, java.awt.BorderLayout.EAST);
 
         pnlContenido.add(pnlHerramientas, java.awt.BorderLayout.NORTH);
+
+        tblAnimes.setAutoCreateRowSorter(true);
+        tblAnimes.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Título", "Género", "Mi nota", "Estado"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.Double.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblAnimes.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        scpAnimes.setViewportView(tblAnimes);
+
+        pnlContenido.add(scpAnimes, java.awt.BorderLayout.CENTER);
+
+        pnlInferior.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 10, 5, 10));
+        pnlInferior.setLayout(new java.awt.BorderLayout());
+
+        lblContador.setText("Animes dados de alta: 0");
+        pnlInferior.add(lblContador, java.awt.BorderLayout.WEST);
+
+        btnBorrar.setText("Eliminar");
+        pnlInferior.add(btnBorrar, java.awt.BorderLayout.EAST);
+
+        pnlContenido.add(pnlInferior, java.awt.BorderLayout.SOUTH);
 
         getContentPane().add(pnlContenido, java.awt.BorderLayout.CENTER);
 
@@ -233,7 +286,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBorrar;
     private javax.swing.JButton btnCerrarSesion;
+    private javax.swing.JButton btnEditar;
+    private javax.swing.JButton btnNuevo;
     private javax.swing.JButton btnSalir;
     private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JLabel lblBuscar;
@@ -248,10 +304,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenu mnuAnimes;
     private javax.swing.JMenu mnuArchivo;
     private javax.swing.JMenu mnuAyuda;
+    private javax.swing.JPanel pnlAcciones;
     private javax.swing.JPanel pnlBotones;
     private javax.swing.JPanel pnlBuscar;
     private javax.swing.JPanel pnlContenido;
     private javax.swing.JPanel pnlHerramientas;
+    private javax.swing.JPanel pnlInferior;
+    private javax.swing.JScrollPane scpAnimes;
+    private javax.swing.JTable tblAnimes;
     private javax.swing.JTextField txtBuscar;
     // End of variables declaration//GEN-END:variables
 }
