@@ -73,7 +73,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jMenuBar1.add(jMenu2);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
-        setTitle("Animeteca");
+        setTitle("AnimeTeca");
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 formWindowClosing(evt);
@@ -82,7 +82,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         lblNombre.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblNombre.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblNombre.setText("Animeteca");
+        lblNombre.setText("AnimeTeca");
         lblNombre.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 10, 10, 10));
         getContentPane().add(lblNombre, java.awt.BorderLayout.NORTH);
 

@@ -49,12 +49,12 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         lblObligatorio = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Animeteca - Iniciar Sesión");
+        setTitle("AnimeTeca - Iniciar Sesión");
 
         lblTitulo.setFont(new java.awt.Font("Segoe Print", 1, 24)); // NOI18N
         lblTitulo.setForeground(new java.awt.Color(232, 69, 123));
         lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblTitulo.setText("Animeteca");
+        lblTitulo.setText("AnimeTeca");
         lblTitulo.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 10, 5, 10));
         getContentPane().add(lblTitulo, java.awt.BorderLayout.NORTH);
 
