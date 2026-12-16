@@ -27,16 +27,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }
 
-    /** Vuelve a llenar la tabla con la lista: después de cada alta, edición o borrado. */
     private void refrescarTabla() {
-        modelo.setRowCount(0);                       // vacía la tabla
-        for (Anime a : animes) {                     // una fila por anime
+        modelo.setRowCount(0);
+        for (Anime a : animes) {
             modelo.addRow(new Object[]{a.getTitulo(), a.getGenero(),
                     a.getMiNota(), a.getEstado()});
         }
         lblContador.setText(animes.size() + " animes en tu lista");
     }
     
+    private int animeSeleccionado() {
+        int fila = tblAnimes.getSelectedRow();
+        if (fila == -1) {
+            return -1;
+        }
+        return tblAnimes.convertRowIndexToModel(fila);
+    }
+
     private void confirmarSalida() {
         int respuesta = JOptionPane.showConfirmDialog(this,
                 "¿Seguro que quieres salir de AnimeTeca?",
@@ -80,6 +87,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         mniSalir = new javax.swing.JMenuItem();
         mnuAnimes = new javax.swing.JMenu();
         mniNuevo = new javax.swing.JMenuItem();
+        mniEditar = new javax.swing.JMenuItem();
         mniListado = new javax.swing.JMenuItem();
         mnuAyuda = new javax.swing.JMenu();
         mniAcercaDe = new javax.swing.JMenuItem();
@@ -116,6 +124,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pnlAcciones.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
 
         btnEditar.setText("Editar...");
+        btnEditar.addActionListener(this::btnEditarActionPerformed);
         pnlAcciones.add(btnEditar);
 
         btnNuevo.setText("Añadir anime...");
@@ -205,6 +214,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         mniNuevo.addActionListener(this::mniNuevoActionPerformed);
         mnuAnimes.add(mniNuevo);
 
+        mniEditar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniEditar.setText("Editar...");
+        mniEditar.addActionListener(this::mniEditarActionPerformed);
+        mnuAnimes.add(mniEditar);
+
         mniListado.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_L, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniListado.setText("Listado");
         mniListado.addActionListener(this::mniListadoActionPerformed);
@@ -250,8 +264,29 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_mniNuevoActionPerformed
 
     private void btnNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoActionPerformed
-        mniNuevoActionPerformed(evt);   // hace lo mismo que el menú
+        mniNuevoActionPerformed(evt);
     }//GEN-LAST:event_btnNuevoActionPerformed
+
+    private void mniEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniEditarActionPerformed
+        int posicion = animeSeleccionado();
+        if (posicion == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona en la tabla el anime que quieres editar.",
+                    "Editar anime", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        FormularioAnime formulario = new FormularioAnime(this, true);
+        formulario.cargar(animes.get(posicion));
+        formulario.setVisible(true);
+        Anime anime = formulario.getAnime();
+        if (anime != null) {
+            animes.set(posicion, anime);
+            refrescarTabla();
+        }
+    }//GEN-LAST:event_mniEditarActionPerformed
+
+    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
+        mniEditarActionPerformed(evt);
+    }//GEN-LAST:event_btnEditarActionPerformed
 
     private void mniListadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniListadoActionPerformed
         JOptionPane.showMessageDialog(this, "Disponible próximamente");
@@ -316,6 +351,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuBar mnbPrincipal;
     private javax.swing.JMenuItem mniAcercaDe;
     private javax.swing.JMenuItem mniCerrarSesion;
+    private javax.swing.JMenuItem mniEditar;
     private javax.swing.JMenuItem mniListado;
     private javax.swing.JMenuItem mniNuevo;
     private javax.swing.JMenuItem mniSalir;

@@ -30,6 +30,24 @@ public class FormularioAnime extends javax.swing.JDialog {
         return anime;
     }
 
+    public void cargar(Anime a) {
+        setTitle("AnimeTeca - Editar Anime");
+        txtTitulo.setText(a.getTitulo());
+        txtEstudio.setText(a.getEstudio());
+        spnAnio.setValue(a.getAnioEstreno());
+        cmbGenero.setSelectedItem(a.getGenero());
+        spnEpisodios.setValue(a.getNumEpisodios());
+        txtNota.setText(String.valueOf(a.getMiNota()).replace('.', ','));
+        if (a.getEstado().equals("Viendo")) {
+            rdbViendo.setSelected(true);
+        } else if (a.getEstado().equals("Terminado")) {
+            rdbTerminado.setSelected(true);
+        } else {
+            rdbPendiente.setSelected(true);
+        }
+        chkRecomendado.setSelected(a.isRecomendado());
+    }
+
     private void avisar(String mensaje, javax.swing.JComponent campo) {
         JOptionPane.showMessageDialog(this, mensaje, "Revisa el formulario",
                 JOptionPane.WARNING_MESSAGE);
