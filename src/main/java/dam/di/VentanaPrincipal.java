@@ -5,6 +5,7 @@
 package dam.di;
 
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -13,6 +14,7 @@ import javax.swing.JOptionPane;
 public class VentanaPrincipal extends javax.swing.JFrame {
 
     private java.util.List<Anime> animes = new java.util.ArrayList<>();
+    private DefaultTableModel modelo;
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
@@ -21,7 +23,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
      */
     public VentanaPrincipal() {
         initComponents();
+        modelo = (DefaultTableModel) tblAnimes.getModel();
         setLocationRelativeTo(null);
+    }
+
+    /** Vuelve a llenar la tabla con la lista: después de cada alta, edición o borrado. */
+    private void refrescarTabla() {
+        modelo.setRowCount(0);                       // vacía la tabla
+        for (Anime a : animes) {                     // una fila por anime
+            modelo.addRow(new Object[]{a.getTitulo(), a.getGenero(),
+                    a.getMiNota(), a.getEstado()});
+        }
+        lblContador.setText(animes.size() + " animes en tu lista");
     }
     
     private void confirmarSalida() {
@@ -106,6 +119,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pnlAcciones.add(btnEditar);
 
         btnNuevo.setText("Añadir anime...");
+        btnNuevo.addActionListener(this::btnNuevoActionPerformed);
         pnlAcciones.add(btnNuevo);
 
         pnlHerramientas.add(pnlAcciones, java.awt.BorderLayout.EAST);
@@ -144,7 +158,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pnlInferior.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 10, 5, 10));
         pnlInferior.setLayout(new java.awt.BorderLayout());
 
-        lblContador.setText("Animes dados de alta: 0");
+        lblContador.setText("0 animes en tu lista");
         pnlInferior.add(lblContador, java.awt.BorderLayout.WEST);
 
         btnBorrar.setText("Eliminar");
@@ -231,9 +245,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         Anime anime = formulario.getAnime();
         if (anime != null) {
             animes.add(anime);
-            lblContador.setText("Animes dados de alta: " + animes.size());
+            refrescarTabla();
         }
     }//GEN-LAST:event_mniNuevoActionPerformed
+
+    private void btnNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoActionPerformed
+        mniNuevoActionPerformed(evt);   // hace lo mismo que el menú
+    }//GEN-LAST:event_btnNuevoActionPerformed
 
     private void mniListadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniListadoActionPerformed
         JOptionPane.showMessageDialog(this, "Disponible próximamente");
