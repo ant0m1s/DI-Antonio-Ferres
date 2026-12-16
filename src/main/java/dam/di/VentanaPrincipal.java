@@ -46,6 +46,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         lblNombre = new javax.swing.JLabel();
         pnlContenido = new javax.swing.JPanel();
         lblContador = new javax.swing.JLabel();
+        pnlHerramientas = new javax.swing.JPanel();
+        pnlBuscar = new javax.swing.JPanel();
+        lblBuscar = new javax.swing.JLabel();
+        txtBuscar = new javax.swing.JTextField();
         pnlBotones = new javax.swing.JPanel();
         btnCerrarSesion = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
@@ -80,6 +84,20 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         lblContador.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblContador.setText("Animes dados de alta: 0");
         pnlContenido.add(lblContador, java.awt.BorderLayout.CENTER);
+
+        pnlHerramientas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        pnlBuscar.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        lblBuscar.setText("Buscar por título");
+        pnlBuscar.add(lblBuscar);
+
+        txtBuscar.setColumns(14);
+        pnlBuscar.add(txtBuscar);
+
+        pnlHerramientas.add(pnlBuscar);
+
+        pnlContenido.add(pnlHerramientas, java.awt.BorderLayout.NORTH);
 
         getContentPane().add(pnlContenido, java.awt.BorderLayout.CENTER);
 
@@ -218,6 +236,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnCerrarSesion;
     private javax.swing.JButton btnSalir;
     private javax.swing.JPopupMenu.Separator jSeparator1;
+    private javax.swing.JLabel lblBuscar;
     private javax.swing.JLabel lblContador;
     private javax.swing.JLabel lblNombre;
     private javax.swing.JMenuBar mnbPrincipal;
@@ -230,6 +249,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenu mnuArchivo;
     private javax.swing.JMenu mnuAyuda;
     private javax.swing.JPanel pnlBotones;
+    private javax.swing.JPanel pnlBuscar;
     private javax.swing.JPanel pnlContenido;
+    private javax.swing.JPanel pnlHerramientas;
+    private javax.swing.JTextField txtBuscar;
     // End of variables declaration//GEN-END:variables
 }
