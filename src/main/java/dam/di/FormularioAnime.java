@@ -94,7 +94,7 @@ public class FormularioAnime extends javax.swing.JDialog {
         lblAnio.setText("Año de estreno");
         pnlDatosAnime.add(lblAnio);
 
-        spnAnio.setModel(new javax.swing.SpinnerNumberModel(2023, 1950, 2026, 1));
+        spnAnio.setModel(new javax.swing.SpinnerNumberModel(2023, 1960, 2026, 1));
         pnlDatosAnime.add(spnAnio);
 
         lblGenero.setText("Género*");
@@ -106,7 +106,7 @@ public class FormularioAnime extends javax.swing.JDialog {
         lblEpisodios.setText("Nº episodios");
         pnlDatosAnime.add(lblEpisodios);
 
-        spnEpisodios.setModel(new javax.swing.SpinnerNumberModel(12, 1, 2500, 1));
+        spnEpisodios.setModel(new javax.swing.SpinnerNumberModel(12, 1, 2000, 1));
         pnlDatosAnime.add(spnEpisodios);
 
         pnlCentro.add(pnlDatosAnime);

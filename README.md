@@ -35,7 +35,7 @@
   - Confirmación antes de salir por los tres caminos: el botón *Salir*, *Archivo › Salir* y la X de la ventana.
   - Clase de datos `Anime` con los 8 campos de la ficha, constructor, getters, setters y `toString()`, y `PruebaAnime` para probarla.
 - **Reto 4: formulario de alta.**
-  - `FormularioAnime` (JDialog modal) con los 8 campos de la ficha, cada uno con su componente, agrupados en «Datos Anime» y «Valoración», como en el boceto 3.
+  - `FormularioAnime` (JDialog modal) con los 8 campos de la ficha, cada uno con su componente, agrupados en «Datos Anime» y «Valoración», como en el boceto 3. Los selectores numéricos van de 1960 a 2026 (año de estreno) y de 1 a 2000 (nº de episodios).
   - *Añadir anime…* abre el formulario y la ventana principal guarda el anime en una lista y muestra cuántos hay.
   - *Guardar* comprueba los datos: avisa si falta el título o el género y si la nota no es un número entre 0 y 10, y lleva el cursor al campo que hay que corregir.
   - *Cancelar* y la X cierran sin guardar.
