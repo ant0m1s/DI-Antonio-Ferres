@@ -42,6 +42,13 @@ public class FormularioAnime extends javax.swing.JDialog {
         lblEpisodios = new javax.swing.JLabel();
         spnEpisodios = new javax.swing.JSpinner();
         pnlValoracion = new javax.swing.JPanel();
+        lblNota = new javax.swing.JLabel();
+        txtNota = new javax.swing.JTextField();
+        lblEstado = new javax.swing.JLabel();
+        rdbViendo = new javax.swing.JRadioButton();
+        rdbTerminado = new javax.swing.JRadioButton();
+        rdbPendiente = new javax.swing.JRadioButton();
+        chkRecomendado = new javax.swing.JCheckBox();
         pnlSur = new javax.swing.JPanel();
         lblObligatorio = new javax.swing.JLabel();
         pnlBotones = new javax.swing.JPanel();
@@ -87,6 +94,27 @@ public class FormularioAnime extends javax.swing.JDialog {
 
         pnlValoracion.setBorder(javax.swing.BorderFactory.createTitledBorder("Valoración"));
         pnlValoracion.setLayout(new java.awt.GridLayout(7, 1, 10, 8));
+
+        lblNota.setText("Mi nota (0-10)");
+        pnlValoracion.add(lblNota);
+        pnlValoracion.add(txtNota);
+
+        lblEstado.setText("Estado*");
+        pnlValoracion.add(lblEstado);
+
+        rdbViendo.setSelected(true);
+        rdbViendo.setText("Viendo");
+        pnlValoracion.add(rdbViendo);
+
+        rdbTerminado.setText("Terminado");
+        pnlValoracion.add(rdbTerminado);
+
+        rdbPendiente.setText("Pendiente");
+        pnlValoracion.add(rdbPendiente);
+
+        chkRecomendado.setText("Lo recomiendo");
+        pnlValoracion.add(chkRecomendado);
+
         pnlCentro.add(pnlValoracion);
 
         getContentPane().add(pnlCentro, java.awt.BorderLayout.CENTER);
@@ -143,11 +171,14 @@ public class FormularioAnime extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JCheckBox chkRecomendado;
     private javax.swing.JComboBox<String> cmbGenero;
     private javax.swing.JLabel lblAnio;
     private javax.swing.JLabel lblEpisodios;
+    private javax.swing.JLabel lblEstado;
     private javax.swing.JLabel lblEstudio;
     private javax.swing.JLabel lblGenero;
+    private javax.swing.JLabel lblNota;
     private javax.swing.JLabel lblObligatorio;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JPanel pnlBotones;
@@ -155,9 +186,13 @@ public class FormularioAnime extends javax.swing.JDialog {
     private javax.swing.JPanel pnlDatosAnime;
     private javax.swing.JPanel pnlSur;
     private javax.swing.JPanel pnlValoracion;
+    private javax.swing.JRadioButton rdbPendiente;
+    private javax.swing.JRadioButton rdbTerminado;
+    private javax.swing.JRadioButton rdbViendo;
     private javax.swing.JSpinner spnAnio;
     private javax.swing.JSpinner spnEpisodios;
     private javax.swing.JTextField txtEstudio;
+    private javax.swing.JTextField txtNota;
     private javax.swing.JTextField txtTitulo;
     // End of variables declaration//GEN-END:variables
 }

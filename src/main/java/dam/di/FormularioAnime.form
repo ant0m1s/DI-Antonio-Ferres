@@ -143,6 +143,41 @@
             <Property name="rows" type="int" value="7"/>
             <Property name="verticalGap" type="int" value="8"/>
           </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="lblNota">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Mi nota (0-10)"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="txtNota">
+            </Component>
+            <Component class="javax.swing.JLabel" name="lblEstado">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Estado*"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JRadioButton" name="rdbViendo">
+              <Properties>
+                <Property name="selected" type="boolean" value="true"/>
+                <Property name="text" type="java.lang.String" value="Viendo"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JRadioButton" name="rdbTerminado">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Terminado"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JRadioButton" name="rdbPendiente">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Pendiente"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JCheckBox" name="chkRecomendado">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Lo recomiendo"/>
+              </Properties>
+            </Component>
+          </SubComponents>
         </Container>
       </SubComponents>
     </Container>
