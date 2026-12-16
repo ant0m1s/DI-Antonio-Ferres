@@ -32,6 +32,9 @@ public class FormularioAnime extends javax.swing.JDialog {
         pnlCentro = new javax.swing.JPanel();
         pnlDatosAnime = new javax.swing.JPanel();
         pnlValoracion = new javax.swing.JPanel();
+        pnlSur = new javax.swing.JPanel();
+        lblObligatorio = new javax.swing.JLabel();
+        pnlBotones = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("AnimeTeca - Añadir Anime");
@@ -50,6 +53,17 @@ public class FormularioAnime extends javax.swing.JDialog {
         pnlCentro.add(pnlValoracion);
 
         getContentPane().add(pnlCentro, java.awt.BorderLayout.CENTER);
+
+        pnlSur.setLayout(new java.awt.BorderLayout());
+
+        lblObligatorio.setText("* Campo obligatorio");
+        lblObligatorio.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 10, 5, 10));
+        pnlSur.add(lblObligatorio, java.awt.BorderLayout.WEST);
+
+        pnlBotones.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+        pnlSur.add(pnlBotones, java.awt.BorderLayout.EAST);
+
+        getContentPane().add(pnlSur, java.awt.BorderLayout.SOUTH);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -92,8 +106,11 @@ public class FormularioAnime extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel lblObligatorio;
+    private javax.swing.JPanel pnlBotones;
     private javax.swing.JPanel pnlCentro;
     private javax.swing.JPanel pnlDatosAnime;
+    private javax.swing.JPanel pnlSur;
     private javax.swing.JPanel pnlValoracion;
     // End of variables declaration//GEN-END:variables
 }
