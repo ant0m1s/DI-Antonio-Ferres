@@ -5,7 +5,10 @@
 package dam.di;
 
 import javax.swing.JOptionPane;
+import java.util.regex.Pattern;
+import javax.swing.RowFilter;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 
 /**
  *
@@ -42,6 +45,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             return -1;
         }
         return tblAnimes.convertRowIndexToModel(fila);
+    }
+
+    private void filtrar(String texto) {
+        TableRowSorter<?> ordenador = (TableRowSorter<?>) tblAnimes.getRowSorter();
+        if (texto.isEmpty()) {
+            ordenador.setRowFilter(null);
+        } else {
+            ordenador.setRowFilter(RowFilter.regexFilter("(?i)" + Pattern.quote(texto), 0));
+        }
     }
 
     private void confirmarSalida() {
@@ -118,6 +130,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pnlBuscar.add(lblBuscar);
 
         txtBuscar.setColumns(14);
+        txtBuscar.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtBuscarKeyReleased(evt);
+            }
+        });
         pnlBuscar.add(txtBuscar);
 
         pnlHerramientas.add(pnlBuscar, java.awt.BorderLayout.WEST);
@@ -294,7 +311,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         mniEditarActionPerformed(evt);
     }//GEN-LAST:event_btnEditarActionPerformed
 
-    private void mniBorrarActionPerformed(java.awt.event.ActionEvent evt) {
+    private void mniBorrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniBorrarActionPerformed
         int posicion = animeSeleccionado();
         if (posicion == -1) {
             JOptionPane.showMessageDialog(this, "Selecciona en la tabla el anime que quieres eliminar.",
@@ -309,14 +326,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             animes.remove(posicion);
             refrescarTabla();
         }
-    }
+    }//GEN-LAST:event_mniBorrarActionPerformed
 
-    private void btnBorrarActionPerformed(java.awt.event.ActionEvent evt) {
+    private void btnBorrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBorrarActionPerformed
         mniBorrarActionPerformed(evt);
-    }
+    }//GEN-LAST:event_btnBorrarActionPerformed
+
+    private void txtBuscarKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBuscarKeyReleased
+        filtrar(txtBuscar.getText().trim());
+    }//GEN-LAST:event_txtBuscarKeyReleased
 
     private void mniListadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniListadoActionPerformed
-        JOptionPane.showMessageDialog(this, "Disponible próximamente");
+        txtBuscar.setText("");
+        filtrar("");
     }//GEN-LAST:event_mniListadoActionPerformed
 
     private void mniCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniCerrarSesionActionPerformed
